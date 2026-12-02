@@ -1,5 +1,7 @@
 # Rogues Gallery Web Userscript
 
+<img width="3714" height="2182" alt="CleanShot 2026-12-02 at 12 59 17 PM@2x" src="https://github.com/user-attachments/assets/ca26621d-5b14-4fba-a8c1-42d2747912b8" />
+
 A userscript for [roguesgallerytx.com](https://roguesgallerytx.com) that:
 
 - switches the whole site to a shadcn/ui-style dark theme
