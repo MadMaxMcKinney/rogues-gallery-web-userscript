@@ -1,0 +1,68 @@
+/* My Subscriptions / Pulled Orders / Billed Orders / Shipping Preferences */
+
+#managecomics .mc-tab {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  height: auto;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: var(--muted) !important;
+  border: 0 !important;
+  border-radius: var(--radius);
+}
+#managecomics .mc-tablinks {
+  height: 32px;
+  padding: 0 12px !important;
+  background: transparent !important;
+  color: var(--muted-foreground) !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+#managecomics .mc-tablinks:hover {
+  color: var(--foreground) !important;
+}
+#managecomics .mc-tablinks.active {
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+
+/* No outer card around tab content: the tables are already bordered, and a box-in-a-box
+   only adds padding and lines without separating anything. */
+#managecomics .mc-tabcontent {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 8px 0 0 !important;
+  color: var(--foreground);
+}
+#managecomics .mc-tabcontent > h3 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  margin: 0 0 12px;
+}
+#managecomics .mc-tabcontent > h3 ~ h3 {
+  margin-top: 32px;
+}
+#managecomics .mc-tabcontent > br {
+  display: none;
+}
+/* Empty states ("You don't have any…") */
+#managecomics .mc-tabcontent > strong {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  #managecomics .mc-tab {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+}

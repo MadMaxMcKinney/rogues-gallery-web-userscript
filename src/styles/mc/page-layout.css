@@ -1,0 +1,17 @@
+/* Every Manage Comics page repeats the store hero, a "Subscriptions" title and an intro
+   paragraph, pushing the real content ~900px down. Drop them so the app starts at the top. */
+main:has(#managecomics) > .shopify-section:not(:has(#managecomics)) {
+  display: none !important;
+}
+
+.shopify-section:has(#managecomics) .section-content {
+  padding-top: 24px !important;
+  padding-bottom: 64px !important;
+}
+
+@media (max-width: 720px) {
+  .shopify-section:has(#managecomics) .section-content {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}

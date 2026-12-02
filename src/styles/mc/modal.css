@@ -1,0 +1,79 @@
+/* Subscribe / pre-order modal → shadcn dialog */
+
+#managecomics .mc-modal-overlay {
+  background: rgba(0, 0, 0, .8) !important;
+}
+#managecomics .mc-modal-wrapper {
+  background: var(--background) !important;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 38px rgba(0, 0, 0, .5);
+  padding: 24px !important;
+  max-width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+}
+#managecomics .mc-modal-content {
+  color: var(--foreground);
+  font-size: 14px;
+}
+#managecomics .mc-modal-heading,
+#managecomics .mc-popup-cover-title {
+  font-size: 16px !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--foreground) !important;
+}
+#managecomics .mc-modal-content label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+#managecomics .mc-modal-content .mc-product-img {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+#managecomics .mc-modal-content .mc-qty-input {
+  width: 64px;
+  height: 36px;
+  padding: 0 8px;
+  text-align: center;
+  background: transparent !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--input) !important;
+  border-radius: var(--radius-sm);
+}
+#managecomics .mc-modal-content hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+/* Terms of service step */
+#managecomics .terms-txt-input {
+  height: 36px;
+  padding: 0 12px;
+  background: transparent !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--input) !important;
+  border-radius: var(--radius-sm);
+}
+#managecomics .mc-modal-terms-of-service {
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+#managecomics .mc-modal-terms-of-service h2,
+#managecomics .mc-modal-terms-of-service h3,
+#managecomics .mc-modal-terms-of-service b {
+  color: var(--foreground);
+}
+#managecomics .mc-modal-terms-of-service h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+#managecomics .mc-modal-terms-of-service h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 16px;
+}

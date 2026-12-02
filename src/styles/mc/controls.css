@@ -1,0 +1,115 @@
+/* Buttons and form controls shared across Manage Comics pages */
+
+/* Primary button */
+#managecomics .mc-subscribe-btn,
+#managecomics .mc-pay-btn {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s;
+}
+#managecomics .mc-subscribe-btn:hover,
+#managecomics .mc-pay-btn:hover {
+  background: var(--primary-hover) !important;
+  text-decoration: none;
+}
+
+/* Link-style buttons (Subscribe to Series, Pre Order Issue) get the larger size */
+#managecomics a.mc-subscribe-btn {
+  height: 36px !important;
+  padding: 0 16px !important;
+  font-size: 14px !important;
+  text-decoration: none !important;
+}
+
+/* "No longer available" reads as a disabled button rather than a grey block */
+#managecomics .mc-disabled-action {
+  height: 36px;
+  display: inline-flex !important;
+  align-items: center;
+  padding: 0 16px !important;
+  background: transparent !important;
+  color: var(--muted-foreground) !important;
+  border: 1px dashed var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  cursor: not-allowed;
+  vertical-align: middle;
+}
+
+/* Delete → ghost icon button; muted until hovered so it's harder to hit by accident */
+#managecomics .mc-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: 6px;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm);
+  vertical-align: middle;
+  transition: background .15s;
+}
+#managecomics .mc-delete-btn img {
+  width: 18px;
+  height: 18px;
+  opacity: .5;
+  filter: grayscale(1) brightness(1.6);
+  transition: opacity .15s, filter .15s;
+}
+#managecomics .mc-delete-btn:hover {
+  background: rgba(239, 68, 68, .15) !important;
+}
+#managecomics .mc-delete-btn:hover img {
+  opacity: 1;
+  filter: none;
+}
+
+/* Quantity input */
+#managecomics .mc-qty {
+  text-align: center;
+}
+#managecomics .mc-qty input.qty {
+  width: 56px;
+  height: 32px;
+  padding: 0 8px;
+  text-align: center;
+  background: transparent !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--input) !important;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+#managecomics .mc-qty input.qty:disabled,
+#managecomics .mc-qty input.qty[readonly] {
+  border-color: transparent !important;
+}
+
+/* Selects (shipping preferences, terms) */
+#managecomics select {
+  height: 36px;
+  background: transparent !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--input) !important;
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  margin-right: 8px;
+}
+#managecomics select option {
+  background: var(--background);
+}
+
+#managecomics input[type="checkbox"] {
+  accent-color: var(--primary);
+}

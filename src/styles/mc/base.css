@@ -1,0 +1,51 @@
+#managecomics {
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+#managecomics input,
+#managecomics button,
+#managecomics select {
+  font-family: inherit;
+}
+
+#managecomics .mc-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#managecomics a {
+  color: var(--foreground);
+  text-decoration: none;
+}
+#managecomics a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#managecomics input:focus-visible,
+#managecomics select:focus-visible,
+#managecomics button:focus-visible,
+#managecomics a:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ring) !important;
+}
+
+/* The grid's gutter is a percentage margin-left on each column, which indents full-width
+   rows (breadcrumb, title, actions) ~20px past the cards below. Full-width columns don't need it. */
+#managecomics .mc-col-12 {
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+
+/* The "no image" placeholder is a bright grey PNG; dim it so real covers stand out */
+#managecomics img[src*="gf-image-placeholder"] {
+  opacity: .15;
+}
+
+#managecomics .translation_missing {
+  color: var(--muted-foreground);
+}

@@ -1,0 +1,17 @@
+{
+  "name": "rogues-gallery-userscript",
+  "version": "1.0.0",
+  "description": "shadcn-style dark mode, cleaner layout and a cover lightbox for the Manage Comics pages on roguesgallerytx.com.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vite-plugin-monkey": "8.1.1"
+  }
+}

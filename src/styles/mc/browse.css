@@ -1,0 +1,37 @@
+/* Publishers / product type listings and pagination */
+
+#managecomics .mc-publisher-box {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius);
+  color: var(--foreground);
+  transition: background .15s;
+}
+#managecomics .mc-publisher-box:hover {
+  background: var(--row-hover) !important;
+}
+/* Publisher logos are drawn for a light background */
+#managecomics .mc-publisher-box img {
+  background: #fff;
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+#managecomics .mc-publisher-title,
+#managecomics .mc-product-title {
+  color: var(--foreground) !important;
+  font-weight: 500;
+}
+
+#managecomics .mc-pagination a {
+  color: var(--foreground) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-sm);
+  margin: 0 2px;
+}
+#managecomics .mc-pagination a.active {
+  background: transparent !important;
+  border-color: var(--border) !important;
+}
+#managecomics .mc-pagination a:hover:not(.active) {
+  background: var(--accent) !important;
+}

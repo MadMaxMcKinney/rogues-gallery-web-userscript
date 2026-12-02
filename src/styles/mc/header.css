@@ -1,0 +1,163 @@
+/* Header stack: breadcrumb + search → sub-nav → page title */
+
+#managecomics .mc-section > .mc-container > .mc-row {
+  margin: 0 !important;
+}
+
+/* ---------- Breadcrumb + search ---------- */
+#managecomics .mc-breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px !important;
+  color: var(--muted-foreground);
+  font-size: 14px;
+}
+#managecomics .mc-breadcrumbs > a {
+  color: var(--muted-foreground);
+}
+#managecomics .mc-breadcrumbs > a:hover {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+/* The current-page label and the search form share one span; spread them apart */
+#managecomics .mc-breadcrumbs .mc-current-nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--foreground);
+  font-weight: 400;
+}
+
+#managecomics .mc-inline-search-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#managecomics .mc-inline-search-form .mc-text-field {
+  height: 36px !important;
+  min-width: 260px;
+  padding: 4px 12px !important;
+  background: transparent !important;
+  color: var(--foreground) !important;
+  border: 1px solid var(--input) !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+}
+#managecomics .mc-inline-search-form .mc-text-field::placeholder {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+#managecomics .mc-search-btn {
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  line-height: 1 !important;
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 0 !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  cursor: pointer;
+}
+#managecomics .mc-search-btn:hover {
+  background: var(--primary-hover) !important;
+}
+
+/* ---------- Sub-nav (My Subscriptions | Publishers | …) → ghost buttons ---------- */
+#managecomics .mc-page-header {
+  font-size: 0; /* hides the literal " | " separators between links */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px;
+  margin: 0 !important;
+  text-align: left;
+}
+#managecomics .mc-page-header > * {
+  font-size: 14px;
+}
+/* Pull the nav left by the buttons' own padding so the text lines up with the title */
+#managecomics .mc-page-header:has(> a) {
+  margin-left: -12px !important;
+}
+#managecomics .mc-row:has(> .mc-col-12 > .mc-page-header > a) {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 8px !important;
+}
+#managecomics .mc-page-header > a,
+#managecomics .mc-page-header > .mc-current-nav {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--muted-foreground);
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+#managecomics .mc-page-header > a:hover {
+  background: var(--accent);
+  color: var(--foreground);
+  text-decoration: none;
+}
+#managecomics .mc-page-header > .mc-current-nav {
+  background: var(--secondary);
+  color: var(--foreground);
+}
+
+/* ---------- Page title ---------- */
+#managecomics .mc-page-header h1 {
+  font-size: 30px !important;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin: 16px 0 !important;
+}
+
+@media (max-width: 720px) {
+  /* Breadcrumb on one line, search full-width underneath */
+  #managecomics .mc-breadcrumbs {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px 6px;
+  }
+  #managecomics .mc-breadcrumbs .mc-current-nav {
+    display: contents;
+  }
+  #managecomics .mc-inline-search-form {
+    flex-basis: 100%;
+    float: none !important;
+    width: 100% !important;
+    margin-top: 8px;
+  }
+  #managecomics .mc-inline-search-form .mc-text-field {
+    min-width: 0;
+    flex: 1;
+  }
+
+  /* Sub-nav scrolls sideways instead of wrapping into a ragged second row */
+  #managecomics .mc-page-header:has(> a) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-right: -16px !important;
+  }
+  #managecomics .mc-page-header:has(> a) > * {
+    flex-shrink: 0;
+  }
+
+  #managecomics .mc-page-header h1 {
+    font-size: 24px !important;
+    margin: 12px 0 !important;
+  }
+}

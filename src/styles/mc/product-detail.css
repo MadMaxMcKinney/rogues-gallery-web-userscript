@@ -1,0 +1,189 @@
+/* Product (comic) detail page: cover rail + issue info.
+   Upcoming-issue cards reuse this same row markup; upcoming-issues.css adjusts them. */
+
+/* ---------- Two-column layout ----------
+   A fixed-width cover rail + flexible content, instead of the 4/8 float split that made the
+   cover ~320px and left the text column cramped. */
+#managecomics .mc-row:has(> .mc-col-8 > .mc-product-description) {
+  display: grid !important;
+  grid-template-columns: 260px minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+}
+/* The float clearfix would otherwise become a stray grid item */
+#managecomics .mc-row:has(> .mc-col-8 > .mc-product-description)::after {
+  display: none;
+}
+#managecomics .mc-row:has(> .mc-col-8 > .mc-product-description) > [class*="mc-col"] {
+  width: auto !important;
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-self: stretch;
+}
+
+/* ---------- Cover card (left rail) ----------
+   Sticky so the cover stays in view while the long right column scrolls */
+#managecomics .mc-product-main {
+  position: sticky;
+  top: 24px;
+  padding: 12px !important;
+  text-align: left;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius);
+  color: var(--foreground);
+}
+#managecomics .mc-product-main img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+#managecomics .mc-product-main .mc-product-title {
+  font-size: 16px !important;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 12px 0 8px !important;
+}
+
+/* Publisher / product code / series meta */
+#managecomics .gf-debug-info {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.6;
+}
+#managecomics .gf-debug-info h5 {
+  font-size: 12px !important;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+#managecomics .gf-debug-info p {
+  margin: 0;
+  word-break: break-word;
+}
+#managecomics .gf-debug-info strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* ---------- Issue info (right column) ---------- */
+
+/* "Next Issue: …" eyebrow */
+#managecomics .mc-recent-cover-title {
+  font-size: 14px !important;
+  font-weight: 500;
+  color: var(--muted-foreground) !important;
+  margin: 0 0 8px;
+}
+
+/* Decision info first: price/dates and the subscribe button sit above the synopsis.
+   The synopsis is bare text nodes, so this reorders the two element rows with flex order. */
+#managecomics .mc-product-description-content {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted-foreground);
+  font-size: 15px;
+  line-height: 1.7;
+}
+/* Keep each <br> as a zero-height flex item so the synopsis and the creator lines stay
+   separate rows instead of merging into one paragraph; a double <br> becomes a gap. */
+#managecomics .mc-product-description-content > br {
+  display: block;
+  content: "";
+  height: 0;
+}
+#managecomics .mc-product-description-content > br + br {
+  height: 12px;
+}
+#managecomics .mc-product-description-content .mc-current-orders:empty,
+#managecomics .mc-product-description-content .mc-reload-current-orders.mc-hidden {
+  display: none;
+}
+
+/* Attribute grid (price, pages, ship date, FOC) → small stat cards */
+#managecomics .mc-product-description-content > .mc-row.mc-mt-25 {
+  order: -2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px !important;
+}
+#managecomics .mc-product-description-content > .mc-row.mc-mt-25::after {
+  display: none;
+}
+#managecomics .mc-product-description-content > .mc-row.mc-mt-25 > [class*="mc-col"] {
+  width: auto !important;
+  float: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#managecomics .mc-product-description-content > .mc-row.mc-mt-25 > .mc-col-12 {
+  grid-column: 1 / -1;
+}
+#managecomics .mc-product-attribute {
+  height: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  margin: 0 !important;
+}
+/* "Your subscription starts with …" */
+#managecomics .mc-col-12 > .mc-product-attribute {
+  background: var(--secondary);
+  border-color: transparent;
+}
+#managecomics .mc-product-attribute em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Subscribe actions, divided from the synopsis below */
+#managecomics .mc-product-description-content > .mc-row-offset:not(.mc-mt-25) {
+  order: -1;
+  margin: 0 0 32px !important;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+#managecomics .mc-product-description-content > .mc-row-offset:not(.mc-mt-25) .mc-col-12 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#managecomics .mc-product-description-content .main-subscribe,
+#managecomics .mc-product-description-content .mc-disabled-action {
+  margin: 0 !important;
+}
+
+@media (max-width: 720px) {
+  #managecomics .mc-row:has(> .mc-col-8 > .mc-product-description) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 20px;
+  }
+
+  /* Compact header card: small cover beside the title and codes, not a full-width poster */
+  #managecomics .mc-product-main {
+    position: static;
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: start;
+  }
+  #managecomics .mc-product-main img {
+    grid-row: span 2;
+  }
+  #managecomics .mc-product-main .mc-product-title {
+    margin: 0 0 6px !important;
+    font-size: 15px !important;
+  }
+}

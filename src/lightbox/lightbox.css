@@ -1,0 +1,100 @@
+#managecomics img.rg-zoomable {
+  cursor: zoom-in;
+}
+
+.rg-lb {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .85);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity .15s;
+  font-family: var(--font-sans);
+}
+.rg-lb.rg-open {
+  opacity: 1;
+}
+.rg-lb[hidden],
+.rg-lb [hidden] {
+  display: none;
+}
+
+.rg-lb figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.rg-lb img {
+  max-width: min(90vw, 720px);
+  max-height: calc(100vh - 120px);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  cursor: zoom-out;
+  background: #18181b;
+}
+.rg-lb figcaption {
+  max-width: min(90vw, 720px);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+.rg-lb figcaption small {
+  display: block;
+  color: var(--muted-foreground);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.rg-lb button {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .15s;
+}
+.rg-lb button:hover {
+  background: var(--accent);
+}
+.rg-lb button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.rg-lb .rg-close {
+  top: 16px;
+  right: 16px;
+}
+.rg-lb .rg-prev {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.rg-lb .rg-next {
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (max-width: 720px) {
+  .rg-lb .rg-prev,
+  .rg-lb .rg-next {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+}

@@ -1,0 +1,91 @@
+/* "Upcoming Issues" on the product page. Each issue reuses the detail-page row markup
+   (see product-detail.css); this turns them into compact cards. */
+
+#managecomics .mc-row:has(> .mc-col-12 > h3) {
+  margin-top: 48px !important;
+}
+#managecomics .mc-container > h3,
+#managecomics .mc-col-12 > h3 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  margin: 0 0 16px;
+}
+
+/* Cards are separated by spacing, not the markup's <hr>/<br> */
+#managecomics .mc-container > hr,
+#managecomics .mc-container > br {
+  display: none;
+}
+
+#managecomics .mc-container > .mc-row:has(> .mc-col-4.mc-text-center) {
+  padding: 24px;
+  margin: 0 0 24px !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Upcoming issues are secondary: a narrower cover keeps each card about a screen tall */
+#managecomics .mc-row:has(> .mc-col-4.mc-text-center) {
+  grid-template-columns: 180px minmax(0, 1fr);
+  column-gap: 32px;
+}
+#managecomics .mc-row:has(> .mc-col-4.mc-text-center) .mc-product-covers-list > .mc-row {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+/* In an upcoming-issue card the issue name is the card's heading, not an eyebrow label */
+#managecomics .mc-row:has(> .mc-col-4.mc-text-center) .mc-recent-cover-title {
+  font-size: 18px !important;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground) !important;
+  margin-bottom: 12px;
+}
+
+/* Left rail: cover, release line, Pre Order button */
+#managecomics .mc-col-4.mc-text-center {
+  position: sticky;
+  top: 24px;
+  align-self: start !important;
+  text-align: left !important;
+}
+#managecomics .mc-col-4.mc-text-center .mc-product-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+#managecomics .mc-col-4.mc-text-center > span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+#managecomics .mc-col-4.mc-text-center > span > br {
+  display: none;
+}
+#managecomics .mc-col-4.mc-text-center > span > div {
+  margin-top: 12px;
+}
+#managecomics .mc-col-4.mc-text-center a.mc-subscribe-btn {
+  display: flex !important;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  #managecomics .mc-col-4.mc-text-center {
+    position: static;
+  }
+  #managecomics .mc-col-4.mc-text-center .mc-product-img {
+    max-width: 140px;
+  }
+  #managecomics .mc-col-4.mc-text-center a.mc-subscribe-btn {
+    width: auto;
+    display: inline-flex !important;
+  }
+}

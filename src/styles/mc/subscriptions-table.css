@@ -1,0 +1,124 @@
+/* Pre-order approvals and subscriptions tables */
+
+#managecomics .mc-subscriptions-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+#managecomics .mc-subscriptions-table th {
+  /* The markup's width="10%" attributes otherwise squeeze the Status column until the
+     delete icon overflows; let the title column take the slack instead. */
+  width: auto !important;
+  height: 40px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+#managecomics .mc-subscriptions-table td {
+  padding: 10px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+}
+#managecomics .mc-subscriptions-table tr:last-child td {
+  border-bottom: 0;
+}
+#managecomics .mc-subscriptions-table tbody tr {
+  transition: background .15s;
+}
+#managecomics .mc-subscriptions-table tbody tr:hover td {
+  background: var(--row-hover);
+}
+
+#managecomics .mc-subscriptions-table th:nth-child(2),
+#managecomics .mc-subscriptions-table td:nth-child(2) {
+  width: 100% !important;
+}
+#managecomics .mc-subscriptions-table td:nth-child(2) {
+  font-weight: 500;
+}
+#managecomics .mc-subscriptions-table td:not(:nth-child(2)),
+#managecomics .mc-subscriptions-table th:not(:nth-child(2)) {
+  white-space: nowrap;
+}
+
+/* "First Pull" titles */
+#managecomics .mc-text-green {
+  color: var(--success) !important;
+}
+
+/* Badges: series rows have a Save button (secondary badge), pre-orders don't (outline badge) */
+#managecomics .mc-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  background: var(--secondary) !important;
+  color: var(--secondary-foreground) !important;
+  border: 1px solid transparent;
+}
+#managecomics tr:not(:has(.mc-subscribe-btn)) .mc-tag {
+  background: transparent !important;
+  color: var(--foreground) !important;
+  border-color: var(--border);
+}
+
+@media (max-width: 720px) {
+  /* Each row becomes a card: badge, then title, then price · qty · status on one line
+     instead of a tall stack of unlabelled values */
+  #managecomics .mc-collapse-mobile thead {
+    display: none;
+  }
+  #managecomics .mc-collapse-mobile,
+  #managecomics .mc-collapse-mobile tbody {
+    display: block;
+    width: auto !important;
+    border: 0;
+  }
+  #managecomics .mc-collapse-mobile tr {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  #managecomics .mc-collapse-mobile td {
+    display: block;
+    width: auto !important;
+    padding: 4px 0;
+    border: 0;
+    background: none !important;
+    text-align: left;
+  }
+  #managecomics .mc-collapse-mobile td:nth-child(1),
+  #managecomics .mc-collapse-mobile td:nth-child(2) {
+    flex-basis: 100%;
+    padding: 0;
+  }
+  #managecomics .mc-collapse-mobile td:nth-child(n+3) {
+    color: var(--muted-foreground);
+  }
+  #managecomics .mc-collapse-mobile td:nth-child(4)::before {
+    content: "Qty ";
+  }
+  #managecomics .mc-collapse-mobile td:last-child {
+    margin-left: auto;
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+  }
+}
